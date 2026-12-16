@@ -1,5 +1,5 @@
-"""LiteLLM-side request normalization for swarm routes. Loaded from config.yaml as
-``swarm_hooks.proxy_handler_instance``; lives beside config.yaml in the litellm-config ConfigMap.
+"""LiteLLM-side request normalization. Save beside the proxy's config.yaml as swarm_hooks.py and load it with
+``litellm_settings: callbacks: [swarm_hooks.proxy_handler_instance]``.
 
 Some self-hosted chat templates (Qwen) reject system messages that are not first, while agent
 harnesses (Codex, Claude Code) send developer/system messages mid-conversation. For the upstream
