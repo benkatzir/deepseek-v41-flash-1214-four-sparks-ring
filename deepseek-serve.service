@@ -1,0 +1,22 @@
+[Unit]
+Description=Home DeepSeek V4.1 Flash on the four-Spark ring (vLLM, TP=4; model from active-recipe)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=USER
+Group=docker
+WorkingDirectory=/home/USER/spark-vllm-docker
+Environment=HOME=/home/USER
+ExecStart=/home/USER/deepseek-serve/start.sh
+ExecStop=/home/USER/spark-vllm-docker/launch-cluster.sh stop
+Restart=on-failure
+RestartSec=120
+TimeoutStopSec=300
+StandardOutput=append:/home/USER/deepseek-serve/serve.log
+StandardError=append:/home/USER/deepseek-serve/serve.log
+
+[Install]
+WantedBy=multi-user.target
